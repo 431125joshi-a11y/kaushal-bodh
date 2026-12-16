@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#fcfcf9" />
+    <link rel="icon" href="/mark.svg" />
+    <meta
+      name="description"
+      content="A school botany project with QR plant tags, interactive 3D models, leaf anatomy and practical plant care guides."
+    />
+    <title>Kaushal Bodh</title>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <a class="brand" href="./"
+          ><img src="/mark.svg" width="39" height="39" alt="" />Kaushal Bodh</a
+        >
+        <nav id="plant-nav" aria-label="Plant navigation" hidden>
+          <a class="project-link" href="./#aim">About the project</a>
+          <div class="picker">
+            <button id="library" aria-expanded="false" aria-controls="plants">
+              <i data-lucide="library-big"></i>Plant library<i
+                data-lucide="chevron-down"
+              ></i>
+            </button>
+            <div id="plants" hidden></div>
+          </div>
+          <button class="primary" id="qr" aria-label="Get QR code">
+            <i data-lucide="qr-code"></i><span>Get QR code</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+    <main id="plant-page" hidden>
+      <section id="viewer" aria-label="Interactive plant model">
+        <div class="viewport">
+          <div class="stage">
+            <canvas
+              tabindex="0"
+              aria-label="3D model. Drag or use left and right arrow keys to rotate. Select a label for details."
+            ></canvas>
+            <div class="markers"></div>
+          </div>
+          <div class="viewer-top">
+            <div id="mode"></div>
+            <button
+              class="round"
+              id="expand"
+              title="Expand view"
+              aria-label="Expand view"
+            >
+              <i data-lucide="maximize"></i>
+            </button>
+          </div>
+          <div class="viewer-bottom">
+            <div class="scale">
+              <button aria-label="Zoom out" title="Zoom out" id="out">
+                <i data-lucide="minus"></i></button
+              ><button aria-label="Zoom in" title="Zoom in" id="in">
+                <i data-lucide="plus"></i>
+              </button>
+            </div>
+            <span class="hint"
+              ><i data-lucide="rotate-3d"></i>Drag to rotate</span
+            >
+            <button
+              class="round"
+              id="reset"
+              title="Reset view"
+              aria-label="Reset view"
+            >
+              <i data-lucide="rotate-ccw"></i>
+            </button>
+          </div>
+        </div>
+        <div id="part-note" hidden></div>
+      </section>
+      <article>
+        <div id="identity"></div>
+        <div class="tabs" aria-label="Plant information">
+          <button data-tab="overview">
+            <i data-lucide="activity"></i>Overview
+          </button>
+          <button data-tab="care">
+            <i data-lucide="book-open"></i>Care guide
+          </button>
+          <button data-tab="anatomy">
+            <i data-lucide="layers"></i>Anatomy
+          </button>
+        </div>
+        <section id="panel"></section>
+      </article>
+    </main>
+    <dialog><div class="modal"></div></dialog>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

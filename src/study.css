@@ -1,0 +1,332 @@
+.analysis-link,
+.study-tools a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 650;
+  color: #225d40;
+}
+.analysis-link {
+  margin-top: 13px;
+}
+.study-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 auto 24px;
+}
+#analysis {
+  width: min(94%, 990px);
+  margin: auto;
+  padding: 30px 0 60px;
+  color: #193c2b;
+}
+.sheet {
+  border-radius: 24px;
+  border: 1px solid #dae4d8;
+  padding: clamp(24px, 4vw, 58px);
+  margin-bottom: 26px;
+  background: white;
+}
+.folio {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #cddccb;
+  color: #5e7667;
+  font-weight: 540;
+  font-size: 15px;
+}
+.folio b {
+  font-size: 20px;
+  color: #175539;
+  letter-spacing: -0.6px;
+}
+.folio span {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+.specimen,
+.structure {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1.9fr 1fr;
+  gap: 18px;
+}
+.sheet img {
+  width: 100%;
+}
+.specimen h2,
+.sheet h3 {
+  font:
+    500 50px/1.1 'Fraunces Variable',
+    serif;
+  letter-spacing: -0.035em;
+  color: #193e2c;
+}
+.specimen em {
+  display: block;
+  font:
+    italic 21px Georgia,
+    serif;
+  color: #53765e;
+  margin: 6px 0 15px;
+}
+.sheet h3 {
+  font-size: 29px;
+  margin: 28px 0 14px;
+}
+.sheet p {
+  font-size: 16px;
+  line-height: 1.48;
+  color: #354d40;
+}
+.sheet p.source-note {
+  font-size: 14px;
+  color: #566a5b;
+  margin: 9px 0;
+}
+.comparison {
+  display: grid;
+  grid-template-columns: 1fr 0.93fr 0.9fr 2.9fr;
+  gap: 8px;
+  align-items: center;
+  border-bottom: 1px solid #dfe6df;
+  padding: 13px 0;
+  font-size: 15px;
+}
+.comparison p {
+  font-size: 15px;
+}
+.column-head {
+  color: #557562;
+  font-size: 13px;
+}
+.comparison strong {
+  color: #965412;
+}
+.comparison strong.Ideal {
+  color: #216943;
+}
+.sheet .conclusion {
+  padding: 15px 18px;
+  background: #edf4e9;
+  border-radius: 14px;
+  margin-top: 15px;
+}
+.conclusion b {
+  display: block;
+  margin-bottom: 3px;
+  color: var(--green);
+}
+.steps,
+.nutrients,
+.references {
+  display: grid;
+  gap: 22px;
+  grid-template-columns: repeat(3, 1fr);
+}
+.steps h4 {
+  margin: 0 0 5px;
+  font-size: 17px;
+}
+.structure {
+  grid-template-columns: 1fr 2.3fr;
+  margin-bottom: 12px;
+}
+.structure p + p {
+  margin-top: 10px;
+}
+.structure img {
+  background: #f4f7ef;
+  border-radius: 18px;
+}
+.nutrients {
+  grid-template-columns: repeat(6, 1fr);
+  gap: 4px;
+  text-align: center;
+  background: #f0f6ed;
+  padding: 17px 0;
+  border-radius: 14px;
+  font-size: 14px;
+}
+.nutrients b {
+  display: block;
+  font-size: 17px;
+  margin-bottom: 4px;
+}
+.references {
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 16px;
+  font-size: 14px;
+  line-height: 1.38;
+}
+.references b {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media screen and (max-width: 720px) {
+  .sheet {
+    padding: 20px;
+  }
+  .folio {
+    gap: 10px;
+    font-size: 13px;
+  }
+  .folio b {
+    font-size: 17px;
+  }
+  .specimen,
+  .steps,
+  .structure,
+  .references {
+    grid-template-columns: 1fr;
+  }
+  .specimen img {
+    display: none;
+  }
+  .specimen h2 {
+    margin-top: 22px;
+    font-size: 39px;
+  }
+  .sheet h3 {
+    font-size: 26px;
+  }
+  .sheet p {
+    font-size: 15px;
+  }
+  .comparison {
+    grid-template-columns: 1.2fr 1fr 1fr;
+    font-size: 13px;
+  }
+  .comparison p {
+    grid-column: 1/-1;
+  }
+  .column-head b:last-child {
+    display: none;
+  }
+  .structure img {
+    width: min(100%, 240px);
+    margin: auto;
+  }
+  .nutrients {
+    grid-template-columns: repeat(3, 1fr);
+    row-gap: 14px;
+  }
+  .nutrients b {
+    font-size: 15px;
+  }
+  .study-tools a {
+    font-size: 14px;
+  }
+}
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm 13mm;
+  }
+  html,
+  body {
+    background: white;
+  }
+  #analysis {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    print-color-adjust: exact;
+  }
+  .sheet {
+    border: 0;
+    padding: 0;
+    margin: 0;
+  }
+  .sheet + .sheet {
+    break-before: page;
+  }
+  .study-tools {
+    display: none;
+  }
+  .sheet p,
+  .comparison p,
+  .comparison {
+    font-size: 10pt;
+    line-height: 1.4;
+  }
+  .comparison {
+    padding: 7px 0;
+  }
+  .column-head,
+  .sheet p.source-note,
+  .references {
+    font-size: 9pt;
+  }
+  .specimen h2 {
+    font-size: 36pt;
+  }
+  .sheet h3 {
+    font-size: 19pt;
+    margin: 20px 0 10px;
+  }
+  .steps {
+    gap: 16px;
+  }
+  .steps h4,
+  .nutrients b {
+    font-size: 11pt;
+  }
+  .nutrients {
+    padding: 11px 0;
+    font-size: 10pt;
+  }
+}
+
+.field-log {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 14px;
+}
+.field-log td,
+.field-log th {
+  border: 1px solid #cad7ca;
+  padding: 6px;
+  min-width: 11%;
+  height: 32px;
+}
+.field-log th {
+  background: #f4f7ef;
+}
+@media screen and (max-width: 550px) {
+  .field-log {
+    font-size: 12px;
+  }
+  .field-log td,
+  .field-log th {
+    padding: 4px;
+  }
+  .field-log th:last-child {
+    max-width: 85px;
+  }
+}
+@media print {
+  .field-log {
+    font-size: 9pt;
+  }
+  .field-log td,
+  .field-log th {
+    height: 26px;
+    padding: 4px 8px;
+  }
+  .sheet h3 {
+    margin-top: 17px;
+  }
+  .sheet .conclusion {
+    padding: 12px 15px;
+  }
+  .specimen img {
+    max-height: 210px;
+    object-fit: contain;
+  }
+}
