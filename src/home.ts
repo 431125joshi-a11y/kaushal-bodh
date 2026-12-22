@@ -14,9 +14,13 @@ import {
   ClipboardCheck,
   LibraryBig,
   Sprout,
+  Plus,
+  Recycle,
+  Droplets,
 } from 'lucide'
 import { plants } from './plants'
 import { startRunner } from './runner'
+import { growing, selling, mission, startProducts } from './products'
 
 document.body.classList.add('home')
 const header = document.querySelector('header')!
@@ -25,9 +29,11 @@ bar.insertAdjacentHTML(
   'beforeend',
   `
   <nav id="sections" aria-label="Project sections">
-    <a href="#introduction" aria-current="location">Introduction</a>
     <a href="#aim">Our aim</a>
-    <a href="#how">How it works</a>
+    <a href="#hydroponics">Hydroponics</a>
+    <a href="#products">Products</a>
+    <a href="#making">Our mission</a>
+    <a href="#how">Scan guide</a>
   </nav>
   <div class="home-actions">
     <a href="#library" class="primary"><i data-lucide="library-big"></i>Plant library</a>
@@ -78,11 +84,14 @@ header.insertAdjacentHTML(
     <div class="purpose">
       <div class="kicker">About the project</div>
       <h2>Our aim</h2>
-      <p>We want to learn how to care for plants by observing them closely. A drooping leaf might make us reach for the watering can. But what if the soil is already wet?</p>
+      <p>We want to learn how to care for plants by observing them closely, and to use what we grow without wasting it. A drooping leaf might make us reach for the watering can. But what if the soil is already wet?</p>
       <p>Kaushal Bodh helps us investigate. We can identify parts of a plant, record the conditions around it and compare our observations with what that species needs.</p>
       <a class="study-link" href="?plant=spinach#analysis">Read our spinach study <i data-lucide="arrow-up-right"></i></a>
     </div>
   </section>
+  ${growing}
+  ${selling}
+  ${mission}
   <section id="how">
     <div class="part-of-project">
       <div class="kicker">Using the website</div>
@@ -118,6 +127,9 @@ createIcons({
     ClipboardCheck,
     LibraryBig,
     Sprout,
+    Plus,
+    Recycle,
+    Droplets,
   },
 })
 const menu = document.querySelector('#menu')!
@@ -154,6 +166,7 @@ function highlight() {
   }
 }
 window.addEventListener('scroll', highlight, { passive: true })
+startProducts()
 if (location.hash)
   document.getElementById(location.hash.slice(1))?.scrollIntoView()
 highlight()

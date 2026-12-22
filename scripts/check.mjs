@@ -57,6 +57,16 @@ try {
   await page.waitForURL('**/#aim')
   await page.click('#sections a[href="#how"]')
   await page.waitForURL('**/#how')
+  await page.click('#sections a[href="#products"]')
+  await page.waitForSelector('.turntable canvas:not([hidden])')
+  for (const id of ['magsafe', 'magnets', 'bookmark']) {
+    await page.click('#tab-' + id)
+    assert.equal(await page.locator('#snap').isVisible(), id === 'magsafe')
+    assert((await page.locator('.product-copy li').count()) > 5)
+  }
+  await page.click('#tab-magsafe')
+  await page.click('#snap')
+  assert.equal(await page.getAttribute('#snap', 'aria-pressed'), 'true')
   await page.goto(new URL('?plant=spinach#analysis', base).href, {
     waitUntil: 'networkidle',
   })
